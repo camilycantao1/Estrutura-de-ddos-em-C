@@ -1,20 +1,37 @@
 # Estrutura de Dados em C
 
-[Uma frase sobre o objetivo dos projetos]
+Cinco projetos em C que aplicam estruturas de dados e algoritmos a problemas práticos.
 
-## Arquivos
-- `arquivo1.c`: [Este projeto compara empiricamente dois algoritmos clássicos de busca em C: a Busca Linear e a Busca Binária.]
-- `arquivo2.c`: [Este projeto implementa um gerenciador de memória dinâmica próprio em C, reproduzindo o funcionamento das funções padrão malloc e free por meio de meu_malloc e meu_free]
-- `arquivo3.c`: [Este projeto implementa um compressor e descompressor de arquivos sem perdas (lossless) utilizando o algoritmo clássico de Huffman em C.]
-- `arquivo4.c`: [Este projeto implementa um Cache LRU (Least Recently Used — Menos Recentemente Usado), uma estratégia fundamental em sistemas operacionais, bancos de dados e navegadores, com todas as operações principais em tempo constante O(1).
-]
-- `arquivo5.c`: [Este projeto simula o roteamento em uma rede de computadores, encontrando o caminho de menor latência acumulada entre dois roteadores usando o algoritmo de Dijkstra]
+## Projetos
 
- Como executar:
-Compile com o GCC, que transforma o código em um programa:
+| Arquivo | O que faz | Conceitos |
+|---|---|---|
+| `algoritmo_de_busca.c` | Compara o tempo e o número de comparações das buscas linear e binária, de mil a um milhão de números | Busca linear, busca binária, Shell sort, arquivos |
+| `alocador.c` | Simula `malloc` e `free` em um heap de 1024 bytes | First-Fit, divisão e fusão de blocos |
+| `huffman.c` | Comprime e descomprime arquivos sem perda de dados | Árvore de Huffman, min-heap, manipulação de bits |
+| `lru.c` | Cache que descarta o item usado há mais tempo | Tabela hash, lista duplamente encadeada |
+| `roteador.c` | Encontra a rota de menor latência entre roteadores | Grafos, Dijkstra, min-heap |
 
-    gcc arquivo1.c -o programa
+## Como executar
 
-Depois execute:
+É preciso ter o compilador GCC instalado. Exemplo com o cache LRU:
 
-    ./programa
+    gcc lru.c -o lru
+    ./lru
+
+No Windows, execute com `.\lru.exe`. Para os outros projetos, troque o nome do arquivo.
+
+Sem argumentos, cada programa roda uma demonstração.
+
+### Uso com seus próprios arquivos
+
+Comprimir e descomprimir:
+
+    ./huffman c entrada.txt saida.huff
+    ./huffman d saida.huff restaurado.txt
+
+Calcular uma rota (arquivo, origem e destino):
+
+    ./roteador topologia.txt 1 6
+
+O arquivo de topologia começa com o número de roteadores e de conexões. Cada linha seguinte tem origem, destino e latência.

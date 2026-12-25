@@ -11,6 +11,7 @@ typedef struct {
     size_t livre;     
 } Cabecalho;
 
+static union {
     unsigned char bytes[TAMANHO_HEAP];
     double      alinha_double;
     long long   alinha_inteiro;
@@ -236,3 +237,5 @@ int main(void)
 }
 
 
+
+#endif
